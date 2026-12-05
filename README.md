@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/razdeep/openconsignment/actions/workflows/build.yml/badge.svg)](https://github.com/razdeep/openconsignment/actions/workflows/build.yml)
 [![Release](https://github.com/razdeep/openconsignment/actions/workflows/release.yml/badge.svg)](https://github.com/razdeep/openconsignment/actions/workflows/release.yml)
-[![codecov](https://codecov.io/gh/razdeep/openconsignment/graph/badge.svg)](https://codecov.io/gh/razdeep/openconsignment)
+[![codecov](https://codecov.io/gh/Razdeep/OpenConsignment/graph/badge.svg?token=N6DHA8A71T)](https://codecov.io/gh/Razdeep/OpenConsignment)
 [![License: GPL v3](https://img.shields.io/github/license/razdeep/openconsignment)](LICENSE)
 [![Java 17](https://img.shields.io/badge/Java-17-orange)](https://openjdk.org/projects/jdk/17/)
 [![JavaFX 17](https://img.shields.io/badge/JavaFX-17-blue)](https://openjfx.io/)
