@@ -19,7 +19,8 @@ WITH cte_collected_partial AS (SELECT `Bill No.`,
      cte_final AS (SELECT *, cte_collected_full.`Bill Amount` - amount_collected AS pending_amount
                    FROM cte_collected_full
                             LEFT JOIN cte_collection_joined USING ("Bill No.")
-                   WHERE cte_collected_full.`Buyer Name` = ?)
+                   WHERE cte_collected_full.`Buyer Name` = ?
+                   ORDER BY "Bill No.")
 
 SELECT *
 FROM cte_final;

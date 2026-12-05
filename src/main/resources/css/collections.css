@@ -27,6 +27,7 @@
 }
 
 .collection-entry .text-field, .collection-entry .combo-box, .collection-entry .date-picker {
+    -fx-font-family: "Inter";
     -fx-background-color: white;
     -fx-background-radius: 5;
     -fx-border-color: #cbd9e7;
@@ -38,6 +39,12 @@
     -fx-padding: 5 8;
     -fx-text-fill: #17324f;
     -fx-prompt-text-fill: #748397;
+}
+
+.collection-entry .collection-value-field {
+    -fx-font-family: "Inter";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
 .collection-entry .text-field:readonly {
@@ -55,6 +62,7 @@
 
 .collection-entry .collection-total-field:readonly {
     -fx-background-color: #eaf2fa;
+    -fx-font-family: "Inter";
     -fx-font-size: 16px;
     -fx-font-weight: bold;
 }

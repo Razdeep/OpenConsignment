@@ -252,7 +252,7 @@ public class BillEntryController implements Initializable {
                 throw new EmptyFieldException("Bill number field is empty");
             }
 
-            Alert alert = new Alert(
+            Alert alert = Utils.createAlert(
                     Alert.AlertType.CONFIRMATION,
                     "Are you sure that you want delete " + billNo + " ?",
                     ButtonType.YES,

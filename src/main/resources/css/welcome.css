@@ -1,0 +1,27 @@
+@import "fonts.css";
+
+.welcome-background {
+    -fx-fill: linear-gradient(from 0% 0% to 100% 100%, #0062ff 0%, #00ffba 50%, #00ffba 100%);
+    -fx-stroke: #36016b;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-stroke-type: outside;
+    -fx-stroke-width: 20;
+}
+
+.welcome-heading {
+    -fx-font-family: "Inter";
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-fill: linear-gradient(from 0% 0% to 100% 100%, #4800ff 0%, #ff0054 100%);
+    -fx-stroke-type: outside;
+    -fx-stroke-width: 0;
+    -fx-text-alignment: center;
+}
+
+.welcome-link {
+    -fx-font-family: "Inter";
+    -fx-font-size: 17px;
+    -fx-text-alignment: center;
+}

@@ -1,7 +1,8 @@
+@import "fonts.css";
+
 /* Shared application theme. Page-specific stylesheets provide layout sizing. */
 .app-shell {
     -fx-background-color: #edf2f7;
-    -fx-font-family: "System";
 }
 .menu-bar {
     -fx-background-color: #ffffff;
@@ -153,6 +154,9 @@
 .screen .table-view .placeholder .label, .bill-entry .table-view .placeholder .label,
 .collection-entry .table-view .placeholder .label, .payment-entry .table-view .placeholder .label { -fx-text-fill: #8494a4; }
 .table-row-cell:filled:selected, .list-cell:filled:selected { -fx-background-color: #dbeaf8; -fx-text-fill: #193d60; }
+.text-field.amount-field { -fx-alignment: center-right; }
+.table-cell.column-align-right { -fx-alignment: center-right; }
+.table-cell.column-align-center { -fx-alignment: center; }
 .sidebar { -fx-background-color: #173450; -fx-padding: 18 12 18 12; }
 .sidebar-heading { -fx-text-fill: #a8c4dc; -fx-font-size: 10px; -fx-font-weight: bold; }
 .sidebar-button {

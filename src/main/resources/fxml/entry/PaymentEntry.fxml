@@ -17,16 +17,11 @@
     <children>
         <AnchorPane id="AnchorPane" prefHeight="630.0" prefWidth="967.0" styleClass="payment-entry">
             <children>
-                <Text layoutX="24.0" layoutY="40.0" styleClass="payment-page-title" text="Payments">
-                    <font>
-                        <Font size="27.0" />
-                    </font>
-                </Text>
+                <Text layoutX="24.0" layoutY="40.0" styleClass="payment-page-title" text="Payments" />
                 <Text layoutX="24.0" layoutY="70.0" styleClass="payment-field-label" text="Voucher No." />
-                <TextField fx:id="voucher_no_field" layoutX="24.0" layoutY="79.0" prefHeight="36.0" prefWidth="185.0" promptText="Enter voucher number">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font></TextField>
+                <TextField fx:id="voucher_no_field" layoutX="24.0" layoutY="79.0" prefHeight="36.0" prefWidth="185.0" promptText="Enter voucher number" styleClass="payment-value-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
                 <Text fx:id="last_voucher_field" layoutX="235.0" layoutY="70.0" styleClass="payment-muted" text="&lt;Last Voucher&gt;" />
                 <Text layoutX="467.0" layoutY="70.0" styleClass="payment-field-label" text="Voucher date" />
                 <DatePicker fx:id="voucher_date_field" layoutX="467.0" layoutY="79.0" prefHeight="36.0" prefWidth="139.0" />
@@ -38,40 +33,33 @@
                 <ComboBox fx:id="bill_no_combo" layoutX="24.0" layoutY="159.0" onAction="#fetchBillNos" prefHeight="36.0" prefWidth="185.0" />
 
                 <Text layoutX="236.0" layoutY="150.0" styleClass="payment-field-label" text="Bill date" />
-                <TextField fx:id="bill_date_field" editable="false" layoutX="236.0" layoutY="159.0" prefHeight="36.0" prefWidth="202.0" promptText="—">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font></TextField>
+                <TextField fx:id="bill_date_field" editable="false" layoutX="236.0" layoutY="159.0" prefHeight="36.0" prefWidth="202.0" promptText="—" styleClass="payment-value-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
                 <Text layoutX="467.0" layoutY="150.0" styleClass="payment-field-label" text="Buyer" />
-                <TextField fx:id="buyer_name_field" editable="false" layoutX="467.0" layoutY="159.0" prefHeight="36.0" prefWidth="464.0" promptText="Filled from selected bill">
-                <font>
-                    <Font name="System Bold" size="16.0" />
-                </font></TextField>
+                <TextField fx:id="buyer_name_field" editable="false" layoutX="467.0" layoutY="159.0" prefHeight="36.0" prefWidth="464.0" promptText="Filled from selected bill" styleClass="payment-value-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
                 <Text layoutX="24.0" layoutY="219.0" styleClass="payment-field-label" text="Bill amount" />
-                <TextField fx:id="bill_amount_field" alignment="CENTER_RIGHT" editable="false" layoutX="24.0" layoutY="228.0" prefHeight="34.0" prefWidth="185.0" promptText="0.00">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font></TextField>
+                <TextField fx:id="bill_amount_field" editable="false" layoutX="24.0" layoutY="228.0" prefHeight="34.0" prefWidth="185.0" promptText="0.00" styleClass="payment-value-field, amount-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
                 <Text layoutX="235.0" layoutY="219.0" styleClass="payment-field-label" text="Due after payment" />
-                <TextField fx:id="due_amount_field" alignment="CENTER_RIGHT" editable="false" layoutX="235.0" layoutY="228.0" prefHeight="34.0" prefWidth="202.0" promptText="0.00">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font></TextField>
+                <TextField fx:id="due_amount_field" editable="false" layoutX="235.0" layoutY="228.0" prefHeight="34.0" prefWidth="202.0" promptText="0.00" styleClass="payment-value-field, amount-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
                 <Text layoutX="467.0" layoutY="219.0" styleClass="payment-field-label" text="Amount paid" />
-                <TextField fx:id="amount_paid_field" alignment="CENTER_RIGHT" layoutX="467.0" layoutY="228.0" onKeyReleased="#updateDueAmount" prefHeight="34.0" prefWidth="219.0" promptText="0.00">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font></TextField>
+                <TextField fx:id="amount_paid_field" layoutX="467.0" layoutY="228.0" onKeyReleased="#updateDueAmount" prefHeight="34.0" prefWidth="219.0" promptText="0.00" styleClass="payment-value-field, amount-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
                 <Text layoutX="726.0" layoutY="219.0" styleClass="payment-field-label" text="Bank" />
-                <TextField fx:id="bank_field" layoutX="726.0" layoutY="228.0" prefHeight="34.0" prefWidth="205.0" promptText="Bank name">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font></TextField>
+                <TextField fx:id="bank_field" layoutX="726.0" layoutY="228.0" prefHeight="34.0" prefWidth="205.0" promptText="Bank name" styleClass="payment-value-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
                 <Text layoutX="467.0" layoutY="282.0" styleClass="payment-field-label" text="DD number" />
-                <TextField fx:id="dd_no_field" layoutX="467.0" layoutY="288.0" prefHeight="34.0" prefWidth="219.0" promptText="DD number">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font></TextField>
+                <TextField fx:id="dd_no_field" layoutX="467.0" layoutY="288.0" prefHeight="34.0" prefWidth="219.0" promptText="DD number" styleClass="payment-value-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
+                </TextField>
 
                 <Text layoutX="726.0" layoutY="282.0" styleClass="payment-field-label" text="DD date" />
                 <DatePicker fx:id="dd_date_field" layoutX="726.0" layoutY="288.0" prefHeight="34.0" prefWidth="205.0" />
@@ -83,20 +71,20 @@
                 <TableView fx:id="payment_tableview" layoutX="20.0" layoutY="342.0" prefHeight="215.0" prefWidth="922.0">
                     <columns>
                         <TableColumn fx:id="bill_no_col" prefWidth="82.0" text="Bill No." />
-                        <TableColumn fx:id="bill_amt_col" prefWidth="96.0" style="-fx-alignment: CENTER-RIGHT;" text="Bill amount" />
-                        <TableColumn fx:id="bill_dt_col" prefWidth="105.0" style="-fx-alignment: CENTER;" text="Bill date" />
+                        <TableColumn fx:id="bill_amt_col" prefWidth="96.0" styleClass="column-align-right" text="Bill amount" />
+                        <TableColumn fx:id="bill_dt_col" prefWidth="105.0" styleClass="column-align-center" text="Bill date" />
                         <TableColumn fx:id="buyer_col" prefWidth="170.0" text="Buyer" />
-                        <TableColumn fx:id="due_col" prefWidth="88.0" style="-fx-alignment: CENTER-RIGHT;" text="Due" />
-                        <TableColumn fx:id="amount_paid_col" prefWidth="105.0" style="-fx-alignment: CENTER-RIGHT;" text="Paid" />
-                        <TableColumn fx:id="bank_col" prefWidth="94.0" style="-fx-alignment: CENTER;" text="Bank" />
-                        <TableColumn fx:id="dd_no_col" prefWidth="90.0" style="-fx-alignment: CENTER;" text="DD no." />
-                        <TableColumn fx:id="dd_date_col" prefWidth="92.0" style="-fx-alignment: CENTER;" text="DD date" />
+                        <TableColumn fx:id="due_col" prefWidth="88.0" styleClass="column-align-right" text="Due" />
+                        <TableColumn fx:id="amount_paid_col" prefWidth="105.0" styleClass="column-align-right" text="Paid" />
+                        <TableColumn fx:id="bank_col" prefWidth="94.0" styleClass="column-align-center" text="Bank" />
+                        <TableColumn fx:id="dd_no_col" prefWidth="90.0" styleClass="column-align-center" text="DD no." />
+                        <TableColumn fx:id="dd_date_col" prefWidth="92.0" styleClass="column-align-center" text="DD date" />
                     </columns>
                 </TableView>
 
                 <Text layoutX="502.0" layoutY="596.0" styleClass="payment-total-label" text="Voucher total" />
-                <TextField fx:id="total_amount_paid_field" alignment="CENTER_RIGHT" editable="false" layoutX="605.0" layoutY="572.0" prefHeight="38.0" prefWidth="125.0" promptText="0.00">
-                    <font><Font name="System Bold" size="16.0" /></font>
+                <TextField fx:id="total_amount_paid_field" editable="false" layoutX="605.0" layoutY="572.0" prefHeight="38.0" prefWidth="125.0" promptText="0.00" styleClass="payment-value-field, amount-field">
+                    <font><Font name="Inter Bold" size="16.0" /></font>
                 </TextField>
                 <Button fx:id="clear_btn" layoutX="738.0" layoutY="572.0" mnemonicParsing="false" onAction="#clearAllFields" prefHeight="38.0" prefWidth="79.0" styleClass="payment-secondary-button" text="Clear" />
                 <Button fx:id="save_btn" layoutX="829.0" layoutY="572.0" onAction="#saveData" prefHeight="38.0" prefWidth="113.0" styleClass="payment-primary-button" text="Save voucher" />

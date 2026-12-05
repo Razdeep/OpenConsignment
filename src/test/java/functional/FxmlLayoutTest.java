@@ -10,18 +10,35 @@ import java.util.List;
 import java.util.Map;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBoxBase;
+import javafx.scene.control.Labeled;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import openconsignment.common.AppFonts;
+import openconsignment.common.Utils;
+import openconsignment.model.CollectionItem;
+import openconsignment.model.PaymentItem;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 
@@ -30,6 +47,7 @@ class FxmlLayoutTest extends ApplicationTest {
 
     @Override
     public void start(Stage stage) {
+        AppFonts.register();
         this.stage = stage;
         stage.setScene(new Scene(new Pane(), 1100, 700));
         stage.show();
@@ -64,6 +82,10 @@ class FxmlLayoutTest extends ApplicationTest {
                     stage.getScene().setRoot(root);
                     root.applyCss();
                     root.layout();
+                    // Control skins can create editor nodes during their first layout.
+                    root.applyCss();
+                    root.layout();
+                    assertInterFonts(root, screen);
                     assertNotNull(loader.getController(), screen);
                     assertTrue(root.getLayoutBounds().getWidth() > 0, screen);
                     for (Node node : root.lookupAll(".combo-box-base")) {
@@ -76,11 +98,57 @@ class FxmlLayoutTest extends ApplicationTest {
                     }
                     if (screen.equals("entry/BillEntry.fxml")) {
                         assertEquals("Enter bill number", ((TextField) root.lookup("#bill_no_field")).getPromptText());
+                        assertTrue(((TextField) root.lookup("#bill_no_field"))
+                                .getFont()
+                                .getStyle()
+                                .contains("Bold"));
+                        assertEquals(Pos.CENTER_RIGHT, ((TextField) root.lookup("#bill_amount_field")).getAlignment());
+                    }
+                    if (screen.equals("WelcomeScreen.fxml")) {
+                        Rectangle background = (Rectangle) root.lookup(".welcome-background");
+                        assertEquals(Color.web("#36016b"), background.getStroke());
+                        assertEquals(20, background.getStrokeWidth());
+                        assertTrue(background.getFill() instanceof LinearGradient);
+                        Text heading = (Text) root.lookup("#organization_name");
+                        assertEquals(40, heading.getFont().getSize());
+                        assertTrue(heading.getFont().getStyle().contains("Bold"));
+                        assertTrue(heading.getFont().getStyle().contains("Italic"));
+                        assertTrue(heading.getFill() instanceof LinearGradient);
                     }
                     if (screen.equals("entry/CollectionEntry.fxml") || screen.equals("entry/PaymentEntry.fxml")) {
                         assertEquals(
                                 "Enter voucher number", ((TextField) root.lookup("#voucher_no_field")).getPromptText());
                         boolean collection = screen.equals("entry/CollectionEntry.fxml");
+                        assertTrue(((TextField) root.lookup("#voucher_no_field"))
+                                .getFont()
+                                .getStyle()
+                                .contains("Bold"));
+                        TextField totalField = (TextField)
+                                root.lookup(collection ? "#total_amount_field" : "#total_amount_paid_field");
+                        assertEquals(Pos.CENTER_RIGHT, totalField.getAlignment(), screen);
+                        if (collection) {
+                            addTableRow(
+                                    root,
+                                    "#collection_tableview",
+                                    CollectionItem.builder().build());
+                        } else {
+                            addTableRow(
+                                    root,
+                                    "#payment_tableview",
+                                    PaymentItem.builder().build());
+                        }
+                        root.applyCss();
+                        root.layout();
+                        for (String columnClass : List.of("column-align-right", "column-align-center")) {
+                            var cells = root.lookupAll(".table-cell." + columnClass);
+                            assertTrue(!cells.isEmpty(), screen + " " + columnClass);
+                            for (Node node : cells) {
+                                assertEquals(
+                                        columnClass.equals("column-align-right") ? Pos.CENTER_RIGHT : Pos.CENTER,
+                                        ((TableCell<?, ?>) node).getAlignment(),
+                                        screen);
+                            }
+                        }
                         Region form = (Region) root.lookup(collection ? ".collection-entry" : ".payment-entry");
                         assertEquals(
                                 Color.web(collection ? "#fffdf5" : "#fbfdff"),
@@ -168,8 +236,116 @@ class FxmlLayoutTest extends ApplicationTest {
         });
     }
 
+    @Test
+    void entryValueFieldsStayBoldInsideApplicationShell() {
+        interact(() -> {
+            for (String screen : List.of("BillEntry", "PaymentEntry", "CollectionEntry")) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/entry/" + screen + ".fxml"));
+                    loader.setControllerFactory(FxmlLayoutTest::controllerWithMockDependencies);
+                    Parent root = loader.load();
+                    BorderPane shell = new BorderPane(root);
+                    shell.getStyleClass().add("app-shell");
+                    shell.getStylesheets()
+                            .add(getClass().getResource("/css/main.css").toExternalForm());
+                    stage.getScene().setRoot(shell);
+                    shell.applyCss();
+                    shell.layout();
+
+                    String fieldClass =
+                            switch (screen) {
+                                case "BillEntry" -> "bill-value-field";
+                                case "PaymentEntry" -> "payment-value-field";
+                                default -> "collection-value-field";
+                            };
+                    var fields = root.lookupAll("." + fieldClass);
+                    assertTrue(!fields.isEmpty(), screen);
+                    for (Node node : fields) {
+                        TextField field = (TextField) node;
+                        field.setText("12345");
+                        field.requestFocus();
+                        shell.applyCss();
+                        shell.layout();
+                        assertEquals(
+                                screen.equals("CollectionEntry") ? 13 : 16,
+                                field.getFont().getSize(),
+                                screen);
+                        assertTrue(field.getFont().getStyle().contains("Bold"), screen + " " + field.getId());
+                        assertEquals("Inter", field.getFont().getFamily(), screen + " " + field.getId());
+                        Text text = (Text) field.lookup(".text");
+                        assertNotNull(text, screen + " " + field.getId());
+                        assertTrue(text.getFont().getStyle().contains("Bold"), screen + " " + field.getId());
+                        assertEquals("Inter", text.getFont().getFamily(), screen + " " + field.getId());
+                    }
+                    TextField total = (TextField) root.lookup(
+                            switch (screen) {
+                                case "BillEntry" -> "#bill_amount_field";
+                                case "PaymentEntry" -> "#total_amount_paid_field";
+                                default -> "#total_amount_field";
+                            });
+                    assertEquals(16, total.getFont().getSize(), screen);
+                    assertTrue(total.getFont().getStyle().contains("Bold"), screen);
+                } catch (Exception e) {
+                    throw new AssertionError("Could not load " + screen, e);
+                }
+            }
+        });
+    }
+
+    @Test
+    void bundledInterFacesAreRegistered() {
+        AppFonts.register();
+        for (FontWeight weight : List.of(FontWeight.NORMAL, FontWeight.BOLD)) {
+            for (FontPosture posture : FontPosture.values()) {
+                Font font = Font.font("Inter", weight, posture, 16);
+                assertEquals("Inter", font.getFamily());
+                assertEquals(weight == FontWeight.BOLD, font.getStyle().contains("Bold"));
+                assertEquals(posture == FontPosture.ITALIC, font.getStyle().contains("Italic"));
+            }
+        }
+    }
+
+    @Test
+    void dialogsUseInter() {
+        interact(() -> {
+            Alert alert =
+                    Utils.createAlert(Alert.AlertType.CONFIRMATION, "Confirm action", ButtonType.YES, ButtonType.NO);
+            try {
+                alert.show();
+                alert.getDialogPane().applyCss();
+                alert.getDialogPane().layout();
+                assertInterFonts(alert.getDialogPane(), "Confirmation dialog");
+            } finally {
+                alert.setResult(ButtonType.NO);
+                alert.close();
+            }
+        });
+    }
+
+    private static void assertInterFonts(Parent root, String screen) {
+        for (Node node : root.lookupAll("*")) {
+            Font font = null;
+            if (node instanceof Labeled labeled) {
+                font = labeled.getFont();
+            } else if (node instanceof TextInputControl input) {
+                font = input.getFont();
+            } else if (node instanceof Text text) {
+                font = text.getFont();
+            }
+            if (font != null) {
+                assertEquals("Inter", font.getFamily(), screen + " " + node);
+            }
+        }
+    }
+
     private static Bounds sceneBounds(Node node) {
         return node.localToScene(node.getBoundsInLocal());
+    }
+
+    private static <T> void addTableRow(Parent root, String selector, T item) {
+        @SuppressWarnings("unchecked")
+        TableView<T> table = (TableView<T>) root.lookup(selector);
+        table.getItems().add(item);
     }
 
     private static void assertFitsWithin(Node control, Node panel, String screen) {
