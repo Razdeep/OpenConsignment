@@ -42,8 +42,15 @@
     -fx-prompt-text-fill: #748397;
 }
 
+.bill-entry .bill-value-field {
+    -fx-font-family: "Inter";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
 .bill-entry .date-picker,
 .bill-entry .date-picker > .text-field {
+    -fx-font-family: "Inter";
     -fx-font-size: 16px;
 }
 
@@ -136,6 +143,7 @@
 
 .bill-entry .bill-amount-field {
     -fx-background-color: #eaf2fa;
+    -fx-font-family: "Inter";
     -fx-font-size: 16px;
     -fx-font-weight: bold;
 }

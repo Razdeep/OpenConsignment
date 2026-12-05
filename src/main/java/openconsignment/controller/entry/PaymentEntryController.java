@@ -269,7 +269,7 @@ public class PaymentEntryController implements Initializable {
 
     @FXML
     private void saveData(ActionEvent ignoredEvent) {
-        Alert alert = new Alert(
+        Alert alert = Utils.createAlert(
                 Alert.AlertType.CONFIRMATION,
                 "Are you sure that you want save " + voucher_no_field.getText() + " ?",
                 ButtonType.YES,
@@ -438,7 +438,7 @@ public class PaymentEntryController implements Initializable {
     }
 
     public void deletePaymentVoucher() {
-        Alert alert = new Alert(
+        Alert alert = Utils.createAlert(
                 Alert.AlertType.CONFIRMATION,
                 "Are you sure that you want delete " + voucher_no_field.getText() + " ?",
                 ButtonType.YES,

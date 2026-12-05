@@ -386,7 +386,7 @@ public class CollectionEntryController implements Initializable {
                 Utils.showAlert("Collection voucher not found", AlertType.WARNING);
                 return;
             }
-            Alert alert = new Alert(
+            Alert alert = Utils.createAlert(
                     Alert.AlertType.CONFIRMATION,
                     "Are you sure that you want to delete collection voucher " + voucherNo + "?",
                     ButtonType.YES,
@@ -406,7 +406,7 @@ public class CollectionEntryController implements Initializable {
 
     @FXML
     private void saveData(ActionEvent ignoredEvent) {
-        Alert alert = new Alert(
+        Alert alert = Utils.createAlert(
                 Alert.AlertType.CONFIRMATION,
                 "Are you sure that you want save " + voucher_no_field.getText() + " ?",
                 ButtonType.YES,

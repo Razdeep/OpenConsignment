@@ -139,7 +139,8 @@ public class MainController implements Initializable {
 
     @FXML
     private void upload(ActionEvent ignore) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to upload?", ButtonType.YES, ButtonType.NO);
+        Alert alert = Utils.createAlert(
+                Alert.AlertType.CONFIRMATION, "Do you want to upload?", ButtonType.YES, ButtonType.NO);
         if (alert.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
             return;
         }
@@ -156,8 +157,8 @@ public class MainController implements Initializable {
     }
 
     public void download(ActionEvent ignore) {
-        Alert alert =
-                new Alert(Alert.AlertType.CONFIRMATION, "Do you want to download?", ButtonType.YES, ButtonType.NO);
+        Alert alert = Utils.createAlert(
+                Alert.AlertType.CONFIRMATION, "Do you want to download?", ButtonType.YES, ButtonType.NO);
         if (alert.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
             return;
         }

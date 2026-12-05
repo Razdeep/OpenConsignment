@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -30,8 +31,17 @@ public class Utils {
     }
 
     public static void showAlert(String message, AlertType alertType) {
-        Alert alert = new Alert(alertType, message);
+        Alert alert = createAlert(alertType, message);
         alert.show();
+    }
+
+    public static Alert createAlert(AlertType alertType, String message, ButtonType... buttons) {
+        Alert alert = new Alert(alertType, message, buttons);
+        alert.getDialogPane()
+                .getStylesheets()
+                .add(Utils.class.getResource("/css/fonts.css").toExternalForm());
+        HoverAnimations.install(alert.getDialogPane());
+        return alert;
     }
 
     public static void launchPdf(String filename) throws IOException {

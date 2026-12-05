@@ -1,0 +1,18 @@
+/* Local faces also support screens loaded independently of Launcher. */
+@font-face {
+    src: url("../fonts/inter/Inter-Regular.ttf");
+}
+@font-face {
+    src: url("../fonts/inter/Inter-Bold.ttf");
+}
+@font-face {
+    src: url("../fonts/inter/Inter-Italic.ttf");
+}
+@font-face {
+    src: url("../fonts/inter/Inter-BoldItalic.ttf");
+}
+
+.root, .app-shell, .screen, .bill-entry, .collection-entry, .payment-entry, .context-menu,
+.date-picker, .date-picker > .text-field, .combo-box {
+    -fx-font-family: "Inter";
+}

@@ -57,6 +57,7 @@
 .payment-entry .text-field,
 .payment-entry .combo-box,
 .payment-entry .date-picker {
+    -fx-font-family: "Inter";
     -fx-background-color: white;
     -fx-background-radius: 5;
     -fx-border-color: #c8d9e9;
@@ -65,6 +66,11 @@
 }
 
 .payment-entry .text-field { -fx-padding: 5 8; }
+.payment-entry .payment-value-field {
+    -fx-font-family: "Inter";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
 .payment-entry .text-field:readonly { -fx-background-color: #edf3fa; }
 .payment-entry .date-picker > .text-field { -fx-border-width: 0; -fx-background-color: transparent; }
 .payment-secondary-button:hover { -fx-background-color: #d7e5f3; }

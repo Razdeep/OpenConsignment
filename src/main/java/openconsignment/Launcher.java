@@ -9,6 +9,8 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import lombok.extern.slf4j.Slf4j;
+import openconsignment.common.AppFonts;
+import openconsignment.common.HoverAnimations;
 import openconsignment.common.Utils;
 import openconsignment.di.AppComponent;
 import openconsignment.di.DaggerAppComponent;
@@ -23,6 +25,7 @@ public class Launcher extends Application {
     @Override
     public void start(Stage stage) {
         try {
+            AppFonts.register();
             String mainFxmlPath = "/fxml/Main.fxml";
             URL resource = getClass().getResource(mainFxmlPath);
             if (resource == null) {
@@ -33,6 +36,7 @@ public class Launcher extends Application {
             FXMLLoader loader = new FXMLLoader(resource);
             loader.setControllerFactory(component.controllerFactory());
             Parent root = loader.load();
+            HoverAnimations.install(root);
             Scene scene = new Scene(root);
             stage.setScene(scene);
             stage.setMaximized(true);
